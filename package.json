@@ -1,0 +1,97 @@
+{
+  "name": "promptpilot",
+  "displayName": "PromptPilot",
+  "description": "Multilingual AI prompt optimizer for developers.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other", "Machine Learning"],
+  "keywords": ["prompt", "ai", "claude-code", "developer-tools", "nvidia"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "promptpilot.enhanceClipboard",
+        "title": "PromptPilot: Enhance Clipboard Prompt"
+      },
+      {
+        "command": "promptpilot.configureProvider",
+        "title": "PromptPilot: Configure AI Provider"
+      },
+      {
+        "command": "promptpilot.setApiKey",
+        "title": "PromptPilot: Set API Key"
+      },
+      {
+        "command": "promptpilot.testConnection",
+        "title": "PromptPilot: Test AI Connection"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "promptpilot.enhanceClipboard",
+        "key": "ctrl+shift+alt+p",
+        "mac": "cmd+shift+alt+p"
+      }
+    ],
+    "configuration": {
+      "title": "PromptPilot",
+      "properties": {
+        "promptpilot.provider": {
+          "type": "string",
+          "enum": ["nvidia", "openai", "openrouter", "custom"],
+          "default": "nvidia",
+          "description": "AI provider used by PromptPilot."
+        },
+        "promptpilot.baseUrl": {
+          "type": "string",
+          "default": "https://integrate.api.nvidia.com/v1",
+          "description": "OpenAI-compatible API base URL."
+        },
+        "promptpilot.model": {
+          "type": "string",
+          "default": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "description": "Model identifier supported by the selected provider."
+        },
+        "promptpilot.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Generation temperature."
+        },
+        "promptpilot.maxTokens": {
+          "type": "number",
+          "default": 1800,
+          "minimum": 100,
+          "maximum": 8192,
+          "description": "Maximum output tokens."
+        },
+        "promptpilot.mode": {
+          "type": "string",
+          "enum": ["quick", "professional", "senior", "architecture", "bugfix", "review"],
+          "default": "senior",
+          "description": "Prompt optimization mode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "check-types": "tsc --noEmit -p ./",
+    "package": "npm run compile && vsce package"
+  },
+  "dependencies": {
+    "openai": "^5.12.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "^5.8.3"
+  }
+}
